@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21 Tattoo Studio | Painting Blood Art & Piercing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Reset & Core Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #070708;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        h1, h2, h3, .studio-title {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        /* --- Magical Particle Background Canvas --- */
+        #magic-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- Glassmorphism Shared Utility --- */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.4s ease;
+        }
+
+        .glass-panel:hover {
+            border: 1px solid rgba(0, 242, 254, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(0, 242, 254, 0.15);
+        }
+
+        /* --- Navigation Bar --- */
+        navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(7, 7, 8, 0.75);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-area img {
+            height: 45px;
+            border-radius: 4px;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            color: #00f2fe;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00f2fe;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 5% 60px 5%;
+            position: relative;
+        }
+
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 50px;
+            max-width: 1200px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero-text h1 span {
+            color: transparent;
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: #00f2fe;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero-desc {
+            color: #aaa;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.6);
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: #00f2fe;
+            transform: translateY(-3px);
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            animation: floatAnim 6s ease-in-out infinite;
+        }
+
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* --- Info Ribbon (Pricing & Offer) --- */
+        .info-ribbon {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto 80px auto;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .ribbon-item i {
+            font-size: 2rem;
+            color: #00f2fe;
+            margin-bottom: 10px;
+        }
+
+        .ribbon-item h3 {
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .ribbon-item p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* --- Section Defaults --- */
+        .section-padding {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #00f2fe;
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 50px;
+            font-size: 1rem;
+        }
+
+        /* --- Categories / Services Section --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            padding: 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform: translateY(0);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .img-box {
+            width: 100%;
+            height: 380px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .img-box img {
+            transform: scale(1.08);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .service-card p {
+            color: #aaa;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* --- Studio Showcase Section --- */
+        .showcase-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .showcase-banner img {
+            width: 100%;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .showcase-details {
+            padding: 30px;
+        }
+
+        .showcase-details h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #00f2fe;
+        }
+
+        .showcase-details p {
+            color: #bbb;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #eee;
+        }
+
+        .features-list i {
+            color: #00f2fe;
+        }
+
+        /* --- Contact Section --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info-panel {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-info-panel h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50px;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00f2fe;
+            font-size: 1.2rem;
+        }
+
+        .contact-text p:first-child {
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+        .contact-text p:last-child {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .contact-text a {
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .contact-text a:hover {
+            color: #00f2fe;
+        }
+
+        .booking-form {
+            padding: 40px;
+        }
+
+        .booking-form h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #00f2fe;
+            background: rgba(255,255,255,0.08);
+        }
+
+        select.form-control option {
+            background: #111;
+            color: #fff;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(45deg, #00f2fe, #4facfe);
+            color: #000;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #040405;
+            padding: 30px 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: #00f2fe;
+        }
+
+        /* --- Responsive Configurations --- */
+        @media (max-width: 992px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .showcase-container, .contact-layout {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none; /* Can be turned into a hamburger menu */
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .info-ribbon {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="magic-canvas"></canvas>
+
+    <nav>
+        <div class="navbar">
+            <div class="logo-area">
+                <img src="WhatsApp Image 2026-06-07 at 3.07.32 PM.jpeg" alt="21 Tattoo Studio Logo">
+                <div class="logo-text">21 <span>Studio</span></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Tattoo Designs</a></li>
+                <li><a href="#about">The Studio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home">
+        <div class="hero-container">
+            <div class="hero-text">
+                <div class="hero-tagline">Painting Blood Art & Piercing</div>
+                <h1>Express Yourself At <span>21 Tattoo Studio</span></h1>
+                <p class="hero-desc">
+                    Transform your body into a living masterpiece. We specialize in intricate body styling, custom line work, and deep ink concepts designed carefully to match your story and identity.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Book Session</a>
+                    <a href="#categories" class="btn btn-secondary">Explore Art</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="11 Unique Shoulder Tattoo Ideas for Men_ Bold Inspirations.jpeg" alt="Featured Tattoo Artistry" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <div class="info-ribbon glass-panel">
+        <div class="ribbon-item">
+            <i class="fa-solid fa-tags"></i>
+            <h3>₹500 / Inch</h3>
+            <p>Premium Grade Pricing</p>
+        </div>
+        <div class="ribbon-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>100% Hygienic</h3>
+            <p>Sterilized & Certified Equipment</p>
+        </div>
+        <div class="ribbon-item">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <h3>Custom Art</h3>
+            <p>Tailor-Made Original Concepts</p>
+        </div>
+    </div>
+
+    <section id="categories" class="section-padding">
+        <h2 class="section-title">Inking Specialities</h2>
+        <p class="section-subtitle">Explore our core ink domains executed with micro-precision</p>
+        
+        <div class="services-grid">
+            <div class="service-card glass-panel">
+                <div class="img-box">
+                    <img src="download.jpeg" alt="Name Tattoo Design">
+                </div>
+                <h3>Name Tattoos</h3>
+                <p>Elegant lettering, calligraphic styles, and fine-line name scriptings to immortalize meaningful bonds forever.</p>
+            </div>
+
+            <div class="service-card glass-panel">
+                <div class="img-box">
+                    <img src="download (1).jpeg" alt="Animal Tattoo Design">
+                </div>
+                <h3>Animal Tattoos</h3>
+                <p>Detailed wildlife art featuring fierce spiritual symbolism and realistic shading blends seamlessly crafted together.</p>
+            </div>
+
+            <div class="service-card glass-panel">
+                <div class="img-box">
+                    <img src="_ 51 Intricate tribal shoulder tattoo design with geometric patterns on a bare upper arm_ _ Sky Rye Design.jpeg" alt="Tribal Geometric Tattoo Design">
+                </div>
+                <h3>Full Body & Tribal</h3>
+                <p>Intricate, large-scale structural layouts, geometric line arrays, and bold tribal concepts mapping beautifully to body curves.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding">
+        <div class="showcase-container">
+            <div class="showcase-banner">
+                <img src="WhatsApp Image 2026-06-07 at 3.22.21 PM.jpeg" alt="21 Tattoo Studio Front View">
+            </div>
+            <div class="showcase-details glass-panel">
+                <h3>Step Into 21 Tattoo Studio</h3>
+                <p>
+                    Located in a high-vibe creative space, our studio is engineered to offer a completely safe, welcoming, and premium atmosphere. Walk into our studio to map out complex custom concepts over a dedicated consultation phase.
+                </p>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Experienced Professional Inkers</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Advanced Aftercare Support & Advice</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Clean, Sterilized, Medical-Grade Setup</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Precise Custom Placement Planning</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding">
+        <h2 class="section-title">Schedule A Consultation</h2>
+        <p class="section-subtitle">Get in touch directly with our studio to block timings or request quotes</p>
+        
+        <div class="contact-layout">
+            <div class="contact-info-panel glass-panel">
+                <h3>Studio Direct Lines</h3>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div class="contact-text">
+                        <p>Call / WhatsApp Primary</p>
+                        <p><a href="tel:8080570983">+91 80805 70983</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div class="contact-text">
+                        <p>Call Secondary Line</p>
+                        <p><a href="tel:7499296338">+91 74992 96338</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="fa-solid fa-user"></i></div>
+                    <div class="contact-text">
+                        <p>Lead Artist & Manager</p>
+                        <p>Yashwant Rathod</p>
+                    </div>
+                </div>
+            </div>
+
+            <form class="booking-form glass-panel" onsubmit="handleFormSubmit(event)">
+                <h3>Ink Request Booking</h3>
+                <div class="form-group">
+                    <input type="text" class="form-control" id="clientName" placeholder="Your Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" class="form-control" id="clientPhone" placeholder="Mobile Number" required>
+                </div>
+                <div class="form-group">
+                    <select class="form-control" id="tattooType" required>
+                        <option value="" disabled selected>Select Tattoo Style</option>
+                        <option value="Name Tattoo">Name Tattoo</option>
+                        <option value="Animal Tattoo">Animal Tattoo</option>
+                        <option value="Full Body/Tribal Tattoo">Full Body / Tribal Tattoo</option>
+                        <option value="Other Design">Other Custom Design</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="number" class="form-control" id="tattooSize" placeholder="Estimated Size (Inches)" min="1" required>
+                </div>
+                <button type="submit" class="submit-btn">Send Booking Request</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <span>21 Tattoo Studio</span>. All Rights Reserved. Designed to Inspire.</p>
+    </footer>
+
+    <script>
+        // --- Magical Particle Background Animation Loop ---
+        const canvas = document.getElementById('magic-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particlesArray = [];
+        const numberOfParticles = 45;
+
+        // Resize handling
+        function setCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        setCanvasSize();
+        window.addEventListener('resize', setCanvasSize);
+
+        // Particle blueprints
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.4 - 0.2;
+                this.opacity = Math.random() * 0.5 + 0.2;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                // Loop edge checks
+                if (this.x < 0 || this.x > canvas.width) this.speedX = -this.speedX;
+                if (this.y < 0 || this.y > canvas.height) this.speedY = -this.speedY;
+            }
+            draw() {
+                ctx.fillStyle = `rgba(0, 242, 254, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < numberOfParticles; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particlesArray.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        // --- Custom Interactive Pricing Calculation Action ---
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('clientName').value;
+            const style = document.getElementById('tattooType').value;
+            const size = parseInt(document.getElementById('tattooSize').value) || 0;
+            const ratePerInch = 500;
+            const totalEstimatedCost = size * ratePerInch;
+
+            alert(`Hi ${name}! Thanks for choosing 21 Tattoo Studio.\n\nYour rough estimation for a ${size}-inch ${style} is ₹${totalEstimatedCost}.\n\nOur team will connect back on your number shortly to confirm time slots.`);
+        }
+    </script>
+</body>
+</html>
